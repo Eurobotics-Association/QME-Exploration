@@ -1,0 +1,73 @@
+{
+  "scope": "Mathematical checks only; no forced-system stability or efficiency validation.",
+  "pendulum_timing_check": {
+    "source": "R02, Table 2, article page 11; see research/SOURCES.md.",
+    "assumptions": [
+      "Ideal simple pendulum, sinusoidal gravitational restoring torque.",
+      "Fixed drive frequency 50 Hz and small-amplitude natural frequency 0.5 Hz.",
+      "Frequency-ratio integers copied from the source; no parameters fitted.",
+      "Forcing, spatial field profile, damping, and load omitted from period calculation.",
+      "Candidate timing conditions do not prove existence, capture, or stability."
+    ],
+    "drive_hz": 50.0,
+    "small_amplitude_natural_hz": 0.5,
+    "rows": [
+      {
+        "integer_frequency_ratio": 101,
+        "source_reported_observed_deg": 30.0,
+        "source_reported_calculated_deg": 22.8,
+        "exact_free_pendulum_timing_candidate_deg": 22.813849,
+        "reported_observed_minus_timing_candidate_deg": 7.186151,
+        "timing_equation_residual_cycles": -0.0
+      },
+      {
+        "integer_frequency_ratio": 103,
+        "source_reported_observed_deg": 43.2,
+        "source_reported_calculated_deg": 39.1,
+        "exact_free_pendulum_timing_candidate_deg": 39.15878,
+        "reported_observed_minus_timing_candidate_deg": 4.04122,
+        "timing_equation_residual_cycles": 0.0
+      },
+      {
+        "integer_frequency_ratio": 105,
+        "source_reported_observed_deg": 53.2,
+        "source_reported_calculated_deg": 50.0,
+        "exact_free_pendulum_timing_candidate_deg": 50.104045,
+        "reported_observed_minus_timing_candidate_deg": 3.095955,
+        "timing_equation_residual_cycles": 0.0
+      },
+      {
+        "integer_frequency_ratio": 107,
+        "source_reported_observed_deg": 59.9,
+        "source_reported_calculated_deg": 58.6,
+        "exact_free_pendulum_timing_candidate_deg": 58.762962,
+        "reported_observed_minus_timing_candidate_deg": 1.137038,
+        "timing_equation_residual_cycles": 0.0
+      },
+      {
+        "integer_frequency_ratio": 109,
+        "source_reported_observed_deg": 68.0,
+        "source_reported_calculated_deg": 65.9,
+        "exact_free_pendulum_timing_candidate_deg": 66.052432,
+        "reported_observed_minus_timing_candidate_deg": 1.947568,
+        "timing_equation_residual_cycles": 0.0
+      },
+      {
+        "integer_frequency_ratio": 111,
+        "source_reported_observed_deg": 74.2,
+        "source_reported_calculated_deg": 72.1,
+        "exact_free_pendulum_timing_candidate_deg": 72.397125,
+        "reported_observed_minus_timing_candidate_deg": 1.802875,
+        "timing_equation_residual_cycles": 0.0
+      }
+    ]
+  },
+  "response_enhancement_check": {
+    "source": "R07, equations (24)-(26), PDF pages 4-5.",
+    "formula": "E/epsilon = W/w = (4/pi^2)*(omega_slow/beta)^2 = (16/pi^2)*Q^2",
+    "quality_factor_convention": "Q = omega_slow/(2*beta), damping term 2*beta*x_dot",
+    "illustrative_Q": 100.0,
+    "illustrative_response_ratio": 16211.389383,
+    "interpretation": "Enhancement over the paper's off-resonance reference response, not output/input efficiency."
+  }
+}

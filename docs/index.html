@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QME Exploration · The argumental pendulum</title>
+<meta name="description" content="Explore six reported amplitudes in Doubochinski’s pendulum, check their timing and review the design for an independent replication.">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="angles.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to research</a>
+<header><nav class="wrap" aria-label="Primary">
+<a href="#main" class="brand"><img src="mark.svg" alt="" width="42" height="42">QME <span>Exploration</span></a>
+<div class="links"><a href="#evidence">Evidence</a><a href="#design">Simulator design</a><a href="#papers">Papers</a></div>
+<a class="git" href="https://github.com/Eurobotics-Association/QME-Exploration">GitHub ↗</a>
+</nav></header>
+<main id="main">
+<div class="hero"><div class="wrap layout">
+<div class="lead">
+<p class="label">Quantum Macroscopic Effects</p>
+<h1>One pendulum.<br><em>Six amplitudes.</em></h1>
+<p>How can a 50 Hz magnetic drive sustain a pendulum that swings just once every two seconds? Danil and Yakov Doubochinski found that the timing of each pass through the field changes the energy exchanged.</p>
+<div class="actions"><a class="button" href="#evidence">Compare the angles ↓</a><a href="https://github.com/Eurobotics-Association/QME-Exploration/blob/main/research/SYNTHESIS.md">Read the research ↗</a></div>
+</div>
+<figure><svg viewBox="0 0 600 428" role="img" aria-labelledby="drawing" xmlns="http://www.w3.org/2000/svg">
+<title id="drawing">Six angles from the vertical. The highlighted magnet is at 53.2 degrees for ratio 105. The coil is below the lowest point.</title>
+<defs>
+ <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" stroke="#72b4ce" opacity=".14" fill="none"/></pattern>
+ <radialGradient id="wash"><stop stop-color="#255569" stop-opacity=".85"/><stop offset="1" stop-color="#0b2333" stop-opacity="0"/></radialGradient>
+ <radialGradient id="orb" cx=".28" cy=".21" r=".83"><stop stop-color="#fff5c3"/><stop offset=".38" stop-color="#ffb57d"/><stop offset=".78" stop-color="#d86438"/><stop offset="1" stop-color="#733522"/></radialGradient>
+ <linearGradient id="wire" x2="1" y2="0"><stop stop-color="#8f442b"/><stop offset=".54" stop-color="#ffbc82"/><stop offset="1" stop-color="#b35532"/></linearGradient>
+ <linearGradient id="rod"><stop stop-color="#558a9d"/><stop offset=".44" stop-color="#e0f9f8"/><stop offset="1" stop-color="#668ea4"/></linearGradient>
+</defs>
+<ellipse cx="310" cy="214" rx="290" ry="210" fill="url(#wash)"/>
+<rect width="600" height="420" fill="url(#grid)"/>
+<g fill="none" stroke="#6792a2" opacity=".42"><path d="M300 62L53.69 128.00"/><path d="M300 62L79.16 189.50"/><path d="M300 62L119.69 242.31"/><path d="M300 62L172.50 282.84"/><path d="M300 62L234.00 308.31"/><path d="M300 62L300.00 317.00"/><path d="M300 62L366.00 308.31"/><path d="M300 62L427.50 282.84"/><path d="M300 62L480.31 242.31"/><path d="M300 62L520.84 189.50"/><path d="M300 62L546.31 128.00"/><path d="M235.99 73.29A65 65 0 0 0 364.01 73.29"/><path d="M171.97 84.57A130 130 0 0 0 428.03 84.57"/><path d="M107.96 95.86A195 195 0 0 0 492.04 95.86"/><path d="M48.87 106.28A255 255 0 0 0 551.13 106.28"/></g>
+<g fill="none" stroke="#8eb8c7" opacity=".74"><path d="M36.07 108.54L25.24 110.45"/><path d="M37.86 117.72L31.99 118.97"/><path d="M39.96 126.84L34.14 128.29"/><path d="M42.38 135.87L36.61 137.52"/><path d="M45.12 144.82L39.41 146.67"/><path d="M48.16 153.66L37.83 157.42"/><path d="M51.51 162.39L45.95 164.64"/><path d="M55.17 171.01L49.69 173.45"/><path d="M59.12 179.48L53.73 182.11"/><path d="M63.37 187.82L58.07 190.64"/><path d="M67.91 196.00L58.38 201.50"/><path d="M72.72 204.02L67.63 207.20"/><path d="M77.82 211.86L72.84 215.22"/><path d="M83.18 219.53L78.33 223.05"/><path d="M88.81 227.00L84.09 230.69"/><path d="M94.70 234.27L86.27 241.34"/><path d="M100.84 241.33L96.38 245.34"/><path d="M107.22 248.17L102.90 252.34"/><path d="M113.83 254.78L109.66 259.10"/><path d="M120.67 261.16L116.66 265.62"/><path d="M127.73 267.30L120.66 275.73"/><path d="M135.00 273.19L131.31 277.91"/><path d="M142.47 278.82L138.95 283.67"/><path d="M150.14 284.18L146.78 289.16"/><path d="M157.98 289.28L154.80 294.37"/><path d="M166.00 294.09L160.50 303.62"/><path d="M174.18 298.63L171.36 303.93"/><path d="M182.52 302.88L179.89 308.27"/><path d="M190.99 306.83L188.55 312.31"/><path d="M199.61 310.49L197.36 316.05"/><path d="M208.34 313.84L204.58 324.17"/><path d="M217.18 316.88L215.33 322.59"/><path d="M226.13 319.62L224.48 325.39"/><path d="M235.16 322.04L233.71 327.86"/><path d="M244.28 324.14L243.03 330.01"/><path d="M253.46 325.93L251.55 336.76"/><path d="M262.70 327.39L261.87 333.33"/><path d="M271.99 328.53L271.36 334.50"/><path d="M281.31 329.35L280.89 335.33"/><path d="M290.65 329.84L290.44 335.83"/><path d="M300.00 330.00L300.00 341.00"/><path d="M309.35 329.84L309.56 335.83"/><path d="M318.69 329.35L319.11 335.33"/><path d="M328.01 328.53L328.64 334.50"/><path d="M337.30 327.39L338.13 333.33"/><path d="M346.54 325.93L348.45 336.76"/><path d="M355.72 324.14L356.97 330.01"/><path d="M364.84 322.04L366.29 327.86"/><path d="M373.87 319.62L375.52 325.39"/><path d="M382.82 316.88L384.67 322.59"/><path d="M391.66 313.84L395.42 324.17"/><path d="M400.39 310.49L402.64 316.05"/><path d="M409.01 306.83L411.45 312.31"/><path d="M417.48 302.88L420.11 308.27"/><path d="M425.82 298.63L428.64 303.93"/><path d="M434.00 294.09L439.50 303.62"/><path d="M442.02 289.28L445.20 294.37"/><path d="M449.86 284.18L453.22 289.16"/><path d="M457.53 278.82L461.05 283.67"/><path d="M465.00 273.19L468.69 277.91"/><path d="M472.27 267.30L479.34 275.73"/><path d="M479.33 261.16L483.34 265.62"/><path d="M486.17 254.78L490.34 259.10"/><path d="M492.78 248.17L497.10 252.34"/><path d="M499.16 241.33L503.62 245.34"/><path d="M505.30 234.27L513.73 241.34"/><path d="M511.19 227.00L515.91 230.69"/><path d="M516.82 219.53L521.67 223.05"/><path d="M522.18 211.86L527.16 215.22"/><path d="M527.28 204.02L532.37 207.20"/><path d="M532.09 196.00L541.62 201.50"/><path d="M536.63 187.82L541.93 190.64"/><path d="M540.88 179.48L546.27 182.11"/><path d="M544.83 171.01L550.31 173.45"/><path d="M548.49 162.39L554.05 164.64"/><path d="M551.84 153.66L562.17 157.42"/><path d="M554.88 144.82L560.59 146.67"/><path d="M557.62 135.87L563.39 137.52"/><path d="M560.04 126.84L565.86 128.29"/><path d="M562.14 117.72L568.01 118.97"/><path d="M563.93 108.54L574.76 110.45"/></g>
+<path d="M300 62V332" stroke="#92bbcc" stroke-dasharray="4 5"/>
+<g stroke="#62e2cb" opacity=".47" fill="none"><ellipse cx="300" cy="350" rx="52" ry="31"/><ellipse cx="300" cy="350" rx="66" ry="39"/><ellipse cx="300" cy="350" rx="80" ry="47"/><ellipse cx="300" cy="350" rx="94" ry="55"/></g>
+<path d="M206 362h-48M394 362h48" stroke="#73bfb9" stroke-dasharray="3 4"/>
+<rect x="248" y="350" width="104" height="25" rx="4" fill="url(#rod)"/><rect x="260" y="347" width="6" height="31" rx="3" fill="url(#wire)"/><rect x="266" y="347" width="6" height="31" rx="3" fill="url(#wire)"/><rect x="272" y="347" width="6" height="31" rx="3" fill="url(#wire)"/><rect x="278" y="347" width="6" height="31" rx="3" fill="url(#wire)"/><rect x="284" y="347" width="6" height="31" rx="3" fill="url(#wire)"/><rect x="290" y="347" width="6" height="31" rx="3" fill="url(#wire)"/><rect x="296" y="347" width="6" height="31" rx="3" fill="url(#wire)"/><rect x="302" y="347" width="6" height="31" rx="3" fill="url(#wire)"/><rect x="308" y="347" width="6" height="31" rx="3" fill="url(#wire)"/><rect x="314" y="347" width="6" height="31" rx="3" fill="url(#wire)"/><rect x="320" y="347" width="6" height="31" rx="3" fill="url(#wire)"/><rect x="326" y="347" width="6" height="31" rx="3" fill="url(#wire)"/><rect x="332" y="347" width="6" height="31" rx="3" fill="url(#wire)"/><rect x="338" y="347" width="6" height="31" rx="3" fill="url(#wire)"/>
+<g transform="rotate(-30.0 300 62)"><path d="M300 62V317" stroke="#76dacc" stroke-opacity=".23" stroke-dasharray="3 5"/><circle cx="300" cy="317" r="5" fill="#081e2c" stroke="#76dacc" stroke-width="2"/></g><g transform="rotate(-43.2 300 62)"><path d="M300 62V317" stroke="#76dacc" stroke-opacity=".23" stroke-dasharray="3 5"/><circle cx="300" cy="317" r="5" fill="#081e2c" stroke="#76dacc" stroke-width="2"/></g><g transform="rotate(-53.2 300 62)"><path d="M300 62V317" stroke="#76dacc" stroke-opacity=".23" stroke-dasharray="3 5"/><circle cx="300" cy="317" r="5" fill="#081e2c" stroke="#76dacc" stroke-width="2"/></g><g transform="rotate(-59.9 300 62)"><path d="M300 62V317" stroke="#76dacc" stroke-opacity=".23" stroke-dasharray="3 5"/><circle cx="300" cy="317" r="5" fill="#081e2c" stroke="#76dacc" stroke-width="2"/></g><g transform="rotate(-68.0 300 62)"><path d="M300 62V317" stroke="#76dacc" stroke-opacity=".23" stroke-dasharray="3 5"/><circle cx="300" cy="317" r="5" fill="#081e2c" stroke="#76dacc" stroke-width="2"/></g><g transform="rotate(-74.2 300 62)"><path d="M300 62V317" stroke="#76dacc" stroke-opacity=".23" stroke-dasharray="3 5"/><circle cx="300" cy="317" r="5" fill="#081e2c" stroke="#76dacc" stroke-width="2"/></g>
+<g id="arm" transform="rotate(-53.2 300 62)">
+<rect x="296" y="62" width="8" height="244" fill="url(#rod)"/>
+<rect x="291" y="290" width="18" height="20" rx="4" fill="url(#rod)"/>
+<circle cy="317" cx="300" r="23" stroke="#ffa464" stroke-width="1" fill="#fc9350" fill-opacity=".09"/>
+<circle cy="317" cx="300" r="17" fill="url(#orb)"/>
+</g>
+<path id="sector" d="M300 144A82 82 0 0 0 365.66 111.12" fill="none" stroke="#ffb27b" stroke-width="2"/>
+<g stroke="#bbe2eb"><path d="M242 39H358"/><path d="M275 39L291 70H309L325 39" fill="#396476"/><circle cx="300" cy="62" r="13" fill="#102b3c"/><circle cx="300" cy="62" r="6" fill="url(#rod)"/></g>
+<g fill="#b9d1da" font-size="15" font-family="monospace" letter-spacing="1">
+<text x="20" y="37">REPORTED ANGLE</text><text x="17" y="87" id="theta" fill="#ffb279" font-family="Georgia,serif" font-size="53" letter-spacing="-2">53.2°</text>
+<text x="574" y="38" text-anchor="end" fill="#80ebd7" id="ratio">n = 105</text>
+<text x="146" y="368" text-anchor="end">50 Hz COIL</text><text x="455" y="368">FIELD ZONE</text>
+<text x="300" y="421" text-anchor="middle" font-size="13">SCHEMATIC  /  R02 · TABLE 2</text></g>
+</svg>
+<figcaption><div id="select" hidden><span>Choose a frequency ratio <i>n</i></span>
+<div class="ratios" role="group" aria-label="Drive cycles per pendulum cycle"><button type="button" aria-pressed="false" data-angle="30.0" aria-label="Ratio 101, 30.0 degrees">101</button><button type="button" aria-pressed="false" data-angle="43.2" aria-label="Ratio 103, 43.2 degrees">103</button><button type="button" aria-pressed="true" data-angle="53.2" aria-label="Ratio 105, 53.2 degrees">105</button><button type="button" aria-pressed="false" data-angle="59.9" aria-label="Ratio 107, 59.9 degrees">107</button><button type="button" aria-pressed="false" data-angle="68.0" aria-label="Ratio 109, 68.0 degrees">109</button><button type="button" aria-pressed="false" data-angle="74.2" aria-label="Ratio 111, 74.2 degrees">111</button></div>
+<output class="sr" aria-live="polite"></output></div>
+<noscript>Ratio 105 is highlighted. All six values are listed below.</noscript>
+</figcaption></figure>
+</div></div>
+<section class="wrap layout block" id="evidence">
+<div><p class="label">01 &nbsp; / &nbsp; The evidence</p>
+<h2>How close does <br>timing get us?</h2>
+<p>A larger swing takes longer. For each reported number of drive cycles <i>n</i>, we ask what angle would give a free pendulum that period. We use 0.5 Hz for its small-swing frequency and fit no parameters.</p>
+<p>The estimate falls short at every angle. The largest gap is <strong>7.19°</strong>. Friction and motion inside the field are candidates to test. The original table gives no error bars.</p>
+<a class="more" href="https://github.com/Eurobotics-Association/QME-Exploration/blob/main/research/SYNTHESIS.md#pendulum-timing-candidates-versus-the-published-table">Follow the calculation ↗</a></div>
+<div class="data">
+<table aria-label="Angles from the vertical. Gap equals reported angle minus timing estimate."><thead><tr><th scope="col">Ratio <i>n</i></th><th scope="col">Reported</th><th scope="col">Timing</th><th scope="col">Gap</th></tr></thead><tbody><tr><th scope="row">101</th><td>30.0°</td><td>22.81°</td><td>+7.19°</td></tr><tr><th scope="row">103</th><td>43.2°</td><td>39.16°</td><td>+4.04°</td></tr><tr><th scope="row">105</th><td>53.2°</td><td>50.10°</td><td>+3.10°</td></tr><tr><th scope="row">107</th><td>59.9°</td><td>58.76°</td><td>+1.14°</td></tr><tr><th scope="row">109</th><td>68.0°</td><td>66.05°</td><td>+1.95°</td></tr><tr><th scope="row">111</th><td>74.2°</td><td>72.40°</td><td>+1.80°</td></tr></tbody></table>
+<p class="note">Reported angles from <a href="https://21sci-tech.com/2006_articles/Amplitude.W05.pdf#page=12">J. Tennenbaum, Table 2, p. 60 ↗</a>. Timing uses the exact free-pendulum period. The diagram shows historical values. No driven motion has been simulated.</p>
+<a class="more" href="https://github.com/Eurobotics-Association/QME-Exploration/blob/main/analysis/checks.json">Inspect the data · JSON ↗</a>
+</div></section>
+<section class="tint" id="design"><div class="wrap block">
+<p class="label">02 &nbsp; / &nbsp; Simulator design</p>
+<h2>One experiment. Eight releases.</h2>
+<p class="intro">Our first planned simulation asks which release phases lead to sustained motion. It starts with the 1978 model of Vainshtein and Yakov Doubochinski. That model describes a different example from the table above.</p>
+<div class="steps">
+<article><b>01</b><h3>Fix the apparatus</h3><p>Keep the drive at 314 rad/s, the gate half-width at 0.012 rad and the release angle at 0.755 rad. Vary only the drive phase in eight equal steps.</p></article>
+<article><b>02</b><h3>Resolve each pass</h3><p>A crossing can take about 10 milliseconds. Use a tested integrator, locate both gate edges and record the signed work alongside the angle and velocity.</p></article>
+<article><b>03</b><h3>Test for recovery</h3><p>Tighten the solver tolerances. Compare work with losses. Disturb each sustained swing and check whether it returns. Keep decay and failed captures in the record.</p></article>
+</div><a class="button" href="https://github.com/Eurobotics-Association/QME-Exploration/blob/main/research/DESIGN.md">Review the specification ↗</a>
+</div></section>
+<section class="wrap block layout" id="papers">
+<div><p class="label">03 &nbsp; / &nbsp; Reading room</p><h2>Trace the claims.</h2>
+<p>“Quantization” here describes separated amplitudes in a classical system. How stable are they? Can they carry a useful load? Each question calls for a different test.</p>
+<a href="https://github.com/Eurobotics-Association/QME-Exploration/blob/main/research/SOURCES.md" class="more">All 15 records and 6 further readings ↗</a></div>
+<div class="shelf">
+<a href="https://github.com/Eurobotics-Association/QME-Exploration/blob/main/research/SOURCES.md#r13"><span>1972 · R13</span>Self-regulating interaction time</a>
+<a href="https://github.com/Eurobotics-Association/QME-Exploration/blob/main/research/SOURCES.md#r09"><span>1973 · R09</span>Transit-time experiments</a>
+<a href="https://github.com/Eurobotics-Association/QME-Exploration/blob/main/research/SOURCES.md#r08"><span>1978 · R08</span>Amplitude and phase stability</a>
+<a href="https://github.com/Eurobotics-Association/QME-Exploration/blob/main/research/SOURCES.md#r07"><span>1979 · R07</span>What the gain measures</a>
+<a href="https://github.com/Eurobotics-Association/QME-Exploration/blob/main/research/SOURCES.md#r06"><span>1982 · R06</span>Excitation by a wave</a>
+<a href="https://doi.org/10.1088/1361-6404/abcee4"><span>2021 · S06</span>A later physical pendulum study</a>
+</div></section>
+<section class="future"><div class="wrap block">
+<p class="label">04 &nbsp; / &nbsp; Open questions</p><h2>Beyond a steady swing</h2>
+<div class="steps">
+<article><h3>Can it save energy?</h3><p>Compare a loaded actuator with a tuned alternative doing the same job. Count electrical input, control power and heat as well as useful work.</p><a href="https://github.com/Eurobotics-Association/QME-Exploration/blob/main/research/SYNTHESIS.md#energy-conversion-and-energy-management">Energy accounting ↗</a></article>
+<article><h3>Can receivers share?</h3><p>Connect two receivers to a common source. Change the load on one and watch for switching, loss of synchrony or reliable power sharing in the other.</p><a href="https://github.com/Eurobotics-Association/QME-Exploration/blob/main/research/SYNTHESIS.md#testing-energy-management-with-two-receivers">Proposed test ↗</a></article>
+<article><h3>How far does it scale?</h3><p>Wave coupling can select amplitudes. Extending that idea to planetary or atomic scales requires predictions independent of the observations used to choose the model.</p><a href="https://github.com/Eurobotics-Association/QME-Exploration/blob/main/research/THEORY.md">Theory review ↗</a></article>
+</div></div></section>
+</main>
+<footer><div class="wrap"><a class="brand" href="#main"><img src="mark.svg" alt="" width="36" height="36">QME <span>Exploration</span></a><p>© 2026 Eurobotics Association and QME contributors<br><a href="https://github.com/Eurobotics-Association/QME-Exploration/blob/main/LICENSE.md">CC BY 4.0 · MIT · Third-party rights</a></p><a href="https://github.com/Eurobotics-Association/QME-Exploration/blob/main/CONTRIBUTING.md">Contribute ↗</a></div></footer>
+</body></html>
