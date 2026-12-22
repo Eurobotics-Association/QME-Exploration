@@ -78,7 +78,7 @@ form.onsubmit = e => {
   pending(true);
   message('Starting worker…');
   try {
-    worker ??= new Worker('worker.js');
+    worker ??= new Worker('worker.js?v=0.1.0');
     worker.onerror = () => stop('Browser worker unavailable. Use the Python download.');
     worker.onmessage = ({data}) => {
       if (data.error) return stop(data.error+' Try the local Python download.');
@@ -307,7 +307,7 @@ $('view').onchange=plot;
 window.addEventListener('resize',()=>seek(at));
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
 $('inputs').disabled=true;
-fetch('reference.json').then(r=>r.json()).then(data=>{
+fetch('reference.json?v=0.1.0').then(r=>r.json()).then(data=>{
   base=data.config;
   setInputs(base);pending(false);display(data,'Saved Python run');
   message('Play the saved reference or run a new calculation in your browser.');
