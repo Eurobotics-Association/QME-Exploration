@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QME-Lab · Argumental pendulum</title>
+<meta name="description" content="Run a Python model of the Doubochinski pendulum in your browser. Inspect the work of each magnetic passage and reproduce the run locally.">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="lab.css">
+<script defer src="lab.js"></script>
+</head>
+<body>
+<header><nav>
+<button id="mark" title="Three taps for the pioneers" aria-label="QME-Lab emblem. Activate three times for a tribute."><img src="../mark.svg" width="38" height="38" alt=""></button>
+<strong>QME-Lab</strong><small>v0.1.0</small>
+<a href="../">Research site</a>
+<a href="https://github.com/Eurobotics-Association/QME-Exploration/tree/main/docs/lab">Guide ↗</a>
+</nav></header>
+<main>
+<div class="intro"><div><p class="tag">Experiment 01 &nbsp; / &nbsp; Nonlinear dynamics</p>
+<h1>The argumental pendulum</h1></div>
+<a class="download" href="qme.py" download>↓ &nbsp; Download Python</a></div>
+<noscript>Enable JavaScript for the interactive lab or download qme.py above to run locally.</noscript>
+<div class="bench">
+<form id="settings">
+<fieldset id="inputs"><legend>Experiment</legend>
+<label>Coupling<select name="coupling"><option value="gate">Local field</option><option value="off">Drive off</option><option value="uniform">Uniform drive</option></select></label>
+<label>Release · rad<input name="initial_rad" type="number" step="any" min=".001" max="1.5" required></label>
+<label>Drive phase · °<input name="phase_deg" type="number" step="any" min="0" max="360" required></label>
+<label>Drive · rad/s<input name="drive_rad_s" type="number" step="any" min="20" max="630" required></label>
+<label>Strength · rad/s²<input name="strength_rad_s2" type="number" step="any" min="0" max="10" required></label>
+<label>Damping · s⁻¹<input name="damping_s" type="number" step="any" min="0" max=".1" required></label>
+<label>Half-width · rad<input name="half_width_rad" type="number" step="any" min=".003" max=".06" required></label>
+<label>Gravity ω₀² · s⁻²<input name="omega_sq_s2" type="number" step="any" min="5" max="20" required></label>
+<label>Duration · s<input name="duration_s" type="number" step="any" min="1" max="120" required></label>
+<label>Refine solver<input type="checkbox" name="refined"></label>
+<div class="tools"><button id="reset" type="button">Reset inputs</button><button type="button" id="import">Load JSON</button>
+<input hidden id="upload" type="file" accept=".json,application/json"></div>
+<button class="primary" type="submit">Run simulation →</button>
+</fieldset>
+<button id="cancel" hidden type="button">Stop calculation</button>
+<p id="status" role="status">Loading reference trace…</p>
+</form>
+<div class="instrument">
+<div class="strip"><span id="origin">Pendulum</span><span id="mode"></span></div>
+<div class="stage">
+<canvas id="pendulum" width="800" height="330" role="img" aria-label="Pendulum position, angle scale and magnetic interaction zone"></canvas>
+<div class="angle"><small>Angle</small><output id="theta">—</output></div>
+<div class="clock"><small>Time</small><output id="time">—</output></div>
+</div>
+<div class="player">
+<button id="play" disabled>▶ Play</button>
+<button id="rewind" aria-label="Rewind to release" disabled>↺</button>
+<input type="range" min="0" max="8" value="0" step="0.001" id="timeline" aria-label="Playback position in seconds" disabled>
+<select id="speed" aria-label="Playback speed"><option value=".1">0.1×</option><option value=".5">0.5×</option><option selected value="1">1×</option><option value="4">4×</option></select>
+</div>
+<div class="plothead"><label for="view">Trace</label>
+<select id="view"><option>Angle</option><option>Velocity</option><option>Phase portrait</option><option>Energy</option><option>Work &amp; loss</option><option>Turning points</option></select>
+<span id="key"></span></div>
+<canvas id="plot" width="800" height="165" role="img" aria-label="Results graph with playback marker"></canvas>
+</div>
+</div>
+<section id="results" hidden>
+<div class="row"><h2>Run summary</h2><span id="case"></span></div>
+<div class="metrics">
+<div>Last turning angle<output id="peak"></output></div>
+<div>Last cycle ratio<output id="ratio"></output></div>
+<div>Drive work / I<output id="work"></output></div>
+<div>Damping loss / I<output id="loss"></output></div>
+<div>Max. relative residual<output id="error"></output></div>
+</div>
+<p id="interpret"></p>
+<div class="tools exports"><b>Save this run</b>
+<button data-save="config">Inputs · JSON</button><button data-save="trace">Trace · CSV</button><button data-save="events">Events · CSV</button><button data-save="summary">Summary · JSON</button></div>
+<details><summary id="passLabel">Field passages</summary>
+<div class="scroll"><table><thead><tr><th>Entry (s)</th><th>Transit (ms)</th><th>Motion</th><th>Entry phase (°)</th><th>Exit phase (°)</th><th>Work / I (s⁻²)</th></tr></thead><tbody id="passes"></tbody></table></div></details>
+</section>
+<section class="notes">
+<div><h2>Try a controlled comparison</h2><p>Play the eight-second reference trace. Change the release phase from 0° to 45° and run again. Compare the work of the first passage, then turn the drive off to see the effect of damping alone.</p>
+<p>The local field acts only near the vertical. Its width is exaggerated in the drawing. The trace samples motion at 40 Hz for playback. The solver takes separate, finer steps during each interaction.</p></div>
+<div><h2>Reproduce it locally</h2><p>Run uses Pyodide and SciPy on your device. The first calculation downloads these libraries from jsDelivr. Save the Python file and inputs in one folder, then run with Python 3.11 or later.</p>
+<pre>python -m pip install numpy scipy
+python qme.py config.json --out run1</pre>
+<p><a href="https://github.com/Eurobotics-Association/QME-Exploration/blob/main/research/DESIGN.md">Model, assumptions and sources ↗</a></p></div>
+</section>
+</main>
+<footer>Robert Vergnes &amp; OpenAI Codex · Eurobotics Association · <a href="https://github.com/Eurobotics-Association/QME-Exploration/blob/main/LICENSE.md">Rights and reuse</a></footer>
+<dialog id="tribute" aria-label="A tribute to the Doubochinski brothers">
+<canvas id="waves" width="900" height="540" aria-hidden="true"></canvas>
+<div><p class="tag">A tribute to the pioneers</p><strong>Daniil &amp; Yakov<br>Doubochinski</strong><p>Two brothers. Many frequencies.</p><small>Orbital artwork · no simulation data</small></div>
+<button aria-label="Close tribute" id="close">×</button></dialog>
+</body></html>

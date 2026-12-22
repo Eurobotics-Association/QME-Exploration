@@ -1,0 +1,13 @@
+{
+  "version": "0.1.0",
+  "coupling": "gate",
+  "initial_rad": 0.755,
+  "omega_sq_s2": 10.0,
+  "damping_s": 0.01,
+  "drive_rad_s": 314.0,
+  "strength_rad_s2": 5.0,
+  "half_width_rad": 0.012,
+  "phase_deg": 0,
+  "duration_s": 8,
+  "refined": false
+}

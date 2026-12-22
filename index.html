@@ -13,8 +13,8 @@
 <a class="skip" href="#main">Skip to research</a>
 <header><nav class="wrap" aria-label="Primary">
 <a href="#main" class="brand"><img src="mark.svg" alt="" width="42" height="42">QME <span>Exploration</span></a>
-<div class="links"><a href="#evidence">Evidence</a><a href="#design">Simulator design</a><a href="#papers">Papers</a></div>
-<a class="git" href="https://github.com/Eurobotics-Association/QME-Exploration">GitHub ↗</a>
+<div class="links"><a href="#evidence">Evidence</a><a href="#design">Experiment</a><a href="#papers">Papers</a></div>
+<a class="git" href="lab/">QME-Lab ↗</a>
 </nav></header>
 <main id="main">
 <div class="hero"><div class="wrap layout">
@@ -70,18 +70,18 @@
 <a class="more" href="https://github.com/Eurobotics-Association/QME-Exploration/blob/main/research/SYNTHESIS.md#pendulum-timing-candidates-versus-the-published-table">Follow the calculation ↗</a></div>
 <div class="data">
 <table aria-label="Angles from the vertical. Gap equals reported angle minus timing estimate."><thead><tr><th scope="col">Ratio <i>n</i></th><th scope="col">Reported</th><th scope="col">Timing</th><th scope="col">Gap</th></tr></thead><tbody><tr><th scope="row">101</th><td>30.0°</td><td>22.81°</td><td>+7.19°</td></tr><tr><th scope="row">103</th><td>43.2°</td><td>39.16°</td><td>+4.04°</td></tr><tr><th scope="row">105</th><td>53.2°</td><td>50.10°</td><td>+3.10°</td></tr><tr><th scope="row">107</th><td>59.9°</td><td>58.76°</td><td>+1.14°</td></tr><tr><th scope="row">109</th><td>68.0°</td><td>66.05°</td><td>+1.95°</td></tr><tr><th scope="row">111</th><td>74.2°</td><td>72.40°</td><td>+1.80°</td></tr></tbody></table>
-<p class="note">Reported angles from <a href="https://21sci-tech.com/2006_articles/Amplitude.W05.pdf#page=12">J. Tennenbaum, Table 2, p. 60 ↗</a>. Timing uses the exact free-pendulum period. The diagram shows historical values. No driven motion has been simulated.</p>
+<p class="note">Reported angles from <a href="https://21sci-tech.com/2006_articles/Amplitude.W05.pdf#page=12">J. Tennenbaum, Table 2, p. 60 ↗</a>. Timing uses the exact free-pendulum period. The diagram shows historical values. For a separate driven simulation, open <a href="lab/">QME-Lab</a>.</p>
 <a class="more" href="https://github.com/Eurobotics-Association/QME-Exploration/blob/main/analysis/checks.json">Inspect the data · JSON ↗</a>
 </div></section>
 <section class="tint" id="design"><div class="wrap block">
-<p class="label">02 &nbsp; / &nbsp; Simulator design</p>
+<p class="label">02 &nbsp; / &nbsp; QME-Lab · v0.1.0</p>
 <h2>One experiment. Eight releases.</h2>
-<p class="intro">Our first planned simulation asks which release phases lead to sustained motion. It starts with the 1978 model of Vainshtein and Yakov Doubochinski. That model describes a different example from the table above.</p>
+<p class="intro">Our first simulation asks which release phases lead to sustained motion. It starts with the 1978 model of Vainshtein and Yakov Doubochinski. That model describes a different example from the table above.</p>
 <div class="steps">
 <article><b>01</b><h3>Fix the apparatus</h3><p>Keep the drive at 314 rad/s, the gate half-width at 0.012 rad and the release angle at 0.755 rad. Vary only the drive phase in eight equal steps.</p></article>
 <article><b>02</b><h3>Resolve each pass</h3><p>A crossing can take about 10 milliseconds. Use a tested integrator, locate both gate edges and record the signed work alongside the angle and velocity.</p></article>
 <article><b>03</b><h3>Test for recovery</h3><p>Tighten the solver tolerances. Compare work with losses. Disturb each sustained swing and check whether it returns. Keep decay and failed captures in the record.</p></article>
-</div><a class="button" href="https://github.com/Eurobotics-Association/QME-Exploration/blob/main/research/DESIGN.md">Review the specification ↗</a>
+</div><div class="actions"><a class="button" href="lab/">Launch QME-Lab →</a><a href="https://github.com/Eurobotics-Association/QME-Exploration/blob/main/research/DESIGN.md">Review the specification ↗</a></div>
 </div></section>
 <section class="wrap block layout" id="papers">
 <div><p class="label">03 &nbsp; / &nbsp; Reading room</p><h2>Trace the claims.</h2>
