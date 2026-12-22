@@ -10,6 +10,6 @@ Use a GitHub issue for a question, a measured result or a proposed replication. 
 
 ## Preview the website
 
-The static site in `docs/` uses plain HTML, CSS, JavaScript and SVG. Run `python -m http.server 8000 --bind 127.0.0.1 --directory docs` and open <http://127.0.0.1:8000/>. Check the six selections against [checks.json](analysis/checks.json), keyboard navigation, narrow screens and the page with scripts disabled.
+The static site in `docs/` uses HTML, CSS, JavaScript and SVG. [QME-Lab](docs/lab/README.md) runs its downloadable Python code in a worker. For a solver change, run the control tests, update the version and regenerate the saved example from the baseline. Verify a fresh browser run as well as native results. Run `python -m http.server 8000 --bind 127.0.0.1 --directory docs` and open <http://127.0.0.1:8000/>. Check the six selections against [checks.json](analysis/checks.json), keyboard navigation, narrow screens and the page with scripts disabled.
 
 Edit the site on `main`. The publication branch `gh-pages` contains the contents of `docs/` at its root. Publish only reviewed site files, preserving the existing branch history. Verify the served page after deploying.

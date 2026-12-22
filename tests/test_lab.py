@@ -56,3 +56,19 @@ class TestLab(unittest.TestCase):
                   dict(initial_rad=0.01),dict(refined=1)]:
             with self.assertRaises(ValueError):
                 validate(dict(BASE, **c))
+
+    def test_published_replay(self):
+        lab = Path(__file__).resolve().parents[1]/"docs"/"lab"
+        example = json.loads((lab/"reference.json").read_text())
+        self.assertEqual(example["config"], json.loads((lab/"config.json").read_text()))
+        self.assertEqual(example["config"], BASE)
+        r = simulate(BASE)
+        for key in ["last_turn_deg","last_ratio","work_per_I","loss_per_I"]:
+            self.assertAlmostEqual(r["summary"][key], example["summary"][key], places=6)
+        self.assertEqual(len(r["trace"]),len(example["trace"]))
+
+    def test_phase_changes_work_sign(self):
+        cases = [simulate(dict(BASE, duration_s=1, phase_deg=p)) for p in (0,180)]
+        work = [next(e[9] for e in r["events"] if e[0]=="exit") for r in cases]
+        self.assertGreater(work[0],0)
+        self.assertLess(work[1],0)

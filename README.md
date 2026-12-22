@@ -23,7 +23,7 @@ Eurobotics Association studies **Quantum Macroscopic Effects (QME)** through the
 
 [Open the virtual laboratory](https://eurobotics-association.github.io/QME-Exploration/lab/) or [download the Python engine](https://eurobotics-association.github.io/QME-Exploration/lab/qme.py). The site starts with a saved eight-second trace. Press **Run simulation** for a fresh calculation using the same Python source. Change the drive phase, compare coupling models and export a complete configuration, event log, trajectory and summary.
 
-[Local commands and limitations](docs/lab/README.md) · [Physics and verification](research/DESIGN.md) · [Eight-phase study](analysis/phase_grid.py)
+[Local commands and limitations](docs/lab/README.md) · [Physics and verification](research/DESIGN.md) · [Eight-phase results](research/PHASES.md) · [Study script](analysis/phase_grid.py)
 
 ## Reproduce the calculations
 

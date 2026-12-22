@@ -93,7 +93,28 @@ form.onsubmit = e => {
   } catch(err) { stop(err.message); }
 };
 
+function compare(previous, current) {
+  if(!previous) return;
+  const labels = {coupling:'Coupling',initial_rad:'Release (rad)',phase_deg:'Phase (°)',
+    omega_sq_s2:'Gravity (s⁻²)',duration_s:'Duration (s)',damping_s:'Damping (s⁻¹)',
+    drive_rad_s:'Drive (rad/s)',strength_rad_s2:'Strength (rad/s²)',
+    half_width_rad:'Half-width (rad)',refined:'Refine solver'};
+  const changes = Object.entries(labels).filter(([k])=>previous.config[k]!==current.config[k]);
+  write('diff',changes.map(([k,label])=>label+' '+previous.config[k]+' → '+current.config[k])
+    .join(' · ') || 'Identical inputs. Results can differ slightly across Python environments.');
+  const tbody=$('comparison');
+  tbody.replaceChildren();
+  for(const [name, data] of [['Previous',previous],['Current',current]]){
+    const row=tbody.insertRow(), s=data.summary;
+    for(const text of [name, data.config.phase_deg+'°',
+        s.last_turn_deg==null?'—':s.last_turn_deg.toFixed(3)+'°',
+        s.last_ratio==null?'—':s.last_ratio.toFixed(5),
+        s.work_per_I.toFixed(5), s.loss_per_I.toFixed(5)]) row.insertCell().textContent=text;
+  }
+  $('compare').hidden=false;
+}
 function display(result,origin) {
+  compare(run,result);
   pause();
   run = result;
   const c=run.config, s=run.summary;
@@ -159,12 +180,12 @@ function disc(ctx,x,y,r,color) {
 }
 function pendulum(theta) {
   const [ctx,w,h]=canvas('pendulum'), c=run.config;
-  const length=Math.min(h-88,(w/2-24)/Math.sin(Math.min(1.57,Math.max(1,c.initial_rad+.15))));
-  const top=(h-length-27)/2;
+  const length=Math.min(h-107,w/2-22);
+  const top=(h-length-42)/2;
   ctx.translate(w/2,top);
   const point=(a,r)=>[r*Math.sin(a),r*Math.cos(a)];
   ctx.textAlign='center';ctx.font='11px monospace';
-  const limit=w<430?60:75;
+  const limit=w<430?54:75;
   for(let i=-limit;i<=limit;i+=3) {
     const a=i/deg, major=i%15===0;
     path(ctx,[point(a,length+2),point(a,length+(major?11:6))],major?'#8abcd0':'#46687c');
@@ -210,6 +231,12 @@ function plot() {
   const values=run.trace, end=run.config.duration_s;
   const title=['°','rad/s','rad/s vs rad','E / I · s⁻²','work  /  loss · s⁻²','|θ| · °'][m];
   write('key',title);
+  if(m===4){
+    const loss=document.createElement('span');
+    loss.style.color=mint;
+    loss.textContent='loss';
+    $('key').replaceChildren('work / ',loss,' · s⁻²');
+  }
   const series=m===5?[run.events.filter(e=>e[0]==='turn').map(e=>[e[1],Math.abs(e[2])*deg])]:
     m===4?[4,5].map(k=>values.map(v=>[v[0],v[k]])):
     [values.map(v=>[v[m===2?1:0],m===0?v[1]*deg:v[m===3?3:2]])];
@@ -217,6 +244,7 @@ function plot() {
   let low=Infinity,high=-Infinity, xmax=m===2?0:end;
   for(const [x,y] of points){ low=Math.min(low,y);high=Math.max(high,y);if(m===2)xmax=Math.max(xmax,Math.abs(x)); }
   if(m===4){low=Math.min(0,low);high=Math.max(0,high);}
+  if(m<3) { high=Math.max(Math.abs(low),Math.abs(high)); low=-high; }
   const pad=Math.max((high-low)*.08,.000001);
   low-=pad;high+=pad;
   const xmin=m===2?-xmax:0;
@@ -225,7 +253,7 @@ function plot() {
   for(let i=0;i<5;i++){
     const v=low+(high-low)*i/4;
     path(ctx,[[58,Y(v)],[w-25,Y(v)]],'#28485b');
-    ctx.fillStyle=pale;ctx.fillText(String(+v.toPrecision(4)),53,Y(v)+4);
+    ctx.fillStyle=pale;ctx.fillText(Math.abs(v)<1e-12?'0':String(+v.toPrecision(4)),53,Y(v)+4);
   }
   ctx.textAlign='center';
   for(let i=0;i<=4;i++){

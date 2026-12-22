@@ -4,11 +4,13 @@
 
 Robert Vergnes leads the project. OpenAI Codex (ChatGPT) assisted with development. The initial engine timestamp is 2026-12-21 23:57:07 UTC, equivalent to 22 December 2026 at 00:57:07 in Paris. The code is [MIT licensed](../../LICENSE.md).
 
+[2,000-second results by release phase](../../research/PHASES.md)
+
 ## Make a comparison
 
 **Play** replays the saved baseline from [reference.json](reference.json). **Run simulation** sends the current inputs to the Python engine on your computer. The browser downloads Pyodide 0.27.7, NumPy and SciPy from jsDelivr on the first calculation. It needs network access for these assets. A worker runs the computation separately from playback. Stop calculation discards the pending run. The graph and exports belong to the last completed run until a new one succeeds.
 
-Keep the default inputs, save the events, then repeat with a 180° drive phase. Compare signed work at the first passage. Try the drive-off control. Even a nearly integer ratio in a short run gives insufficient evidence of capture. The nominal drive clock remains available as a reference when the torque is off.
+The summary compares the current and previous completed runs and lists changed settings. Keep the default inputs, save the events, then repeat with a 180° drive phase. Compare signed work at the first passage. Try the drive-off control. Even a nearly integer ratio in a short run gives insufficient evidence of capture. The nominal drive clock remains available as a reference when the torque is off.
 
 ## Run locally
 
@@ -23,7 +25,7 @@ python qme.py config.json --out grid --seconds 120 --sweep
 
 Each output directory must be new. A sweep makes eight subfolders at 45° intervals. For the native reference environment use Python 3.12.16, NumPy 2.3.5 and SciPy 1.17.0. Browser and native versions can differ. Compare observables with tolerances, especially for sensitive trajectories. The browser limits runs to 120 s, or 8 s under uniform forcing. Native runs allow 2,000 s. Start with short trials. Long uniform or low-amplitude runs can be expensive.
 
-From the repository root, run the five control tests and the long phase study with
+From the repository root, run the control tests and the long phase study with
 
 ~~~sh
 python -m unittest discover -s tests -v

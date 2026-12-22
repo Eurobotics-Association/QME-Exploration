@@ -70,6 +70,11 @@
 <div>Max. relative residual<output id="error"></output></div>
 </div>
 <p id="interpret"></p>
+<div id="compare" hidden>
+<h3>Compare the last two runs</h3>
+<p id="diff"></p>
+<div class="scroll"><table><thead><tr><th>Run</th><th>Phase</th><th>Last turn</th><th>Last ratio</th><th>Work / I (s⁻²)</th><th>Loss / I (s⁻²)</th></tr></thead><tbody id="comparison"></tbody></table></div>
+</div>
 <div class="tools exports"><b>Save this run</b>
 <button data-save="config">Inputs · JSON</button><button data-save="trace">Trace · CSV</button><button data-save="events">Events · CSV</button><button data-save="summary">Summary · JSON</button></div>
 <details><summary id="passLabel">Field passages</summary>
@@ -77,7 +82,8 @@
 </section>
 <section class="notes">
 <div><h2>Try a controlled comparison</h2><p>Play the eight-second reference trace. Change the release phase from 0° to 45° and run again. Compare the work of the first passage, then turn the drive off to see the effect of damping alone.</p>
-<p>The local field acts only near the vertical. Its width is exaggerated in the drawing. The trace samples motion at 40 Hz for playback. The solver takes separate, finer steps during each interaction.</p></div>
+<p>After a second calculation, the summary compares the last two runs. The local field acts only near the vertical. Its width is exaggerated in the drawing. The reference trace samples motion at 40 Hz for playback. The solver takes separate, finer steps during each interaction.</p>
+<p><a href="https://github.com/Eurobotics-Association/QME-Exploration/blob/main/research/PHASES.md">See the 2,000-second phase study ↗</a></p></div>
 <div><h2>Reproduce it locally</h2><p>Run uses Pyodide and SciPy on your device. The first calculation downloads these libraries from jsDelivr. Save the Python file and inputs in one folder, then run with Python 3.11 or later.</p>
 <pre>python -m pip install numpy scipy
 python qme.py config.json --out run1</pre>
