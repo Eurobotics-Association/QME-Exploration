@@ -2,7 +2,7 @@
 
 [QME Exploration](../README.md)  /  [Research](SYNTHESIS.md)  ·  [Source guide](SOURCES.md)  ·  [Theory review](THEORY.md)
 
-**Proposal only.** With the apparatus model and drive held fixed, which release phases lead to sustained motion, and how does the work per crossing settle? Start by replaying one saved experiment. Change one parameter and compare the two runs. Keep the physics separate from the interface and use a tested library integrator throughout.
+**[QME-Lab v0.1.0](../docs/lab/README.md)** implements the numerical core and replay interface. The full validation and perturbation programme below remains the research target. With the apparatus model and drive held fixed, which release phases lead to sustained motion, and how does the work per crossing settle? Start by replaying one saved experiment. Change one parameter and compare the two runs. Keep the physics separate from the interface and use a tested library integrator throughout.
 
 ### One model and one reference case
 
@@ -45,7 +45,7 @@ Keep the inertia unspecified initially. Report mechanical energy and work divide
 4. Retain the eight individual outcomes. Their fraction describes that grid only. If refinement changes a classification, mark it unresolved and examine neighbouring phases. Test return after perturbation separately from initial capture. Show slow transients and branch jumps alongside successful runs.
 5. Freeze a reproducible baseline before adding release angle, then drive strength, then measured coupling and load. Allow one-dimensional sweeps first. Add a second axis only for a named question such as how damping alters the capture interval. Any independent or legacy solver can later replay the same inputs and compare event times and work.
 
-A first release is complete when another researcher can reproduce the controls and the phase search with one documented command, including an outcome with no capture.
+The reproducibility target is met when another researcher can reproduce the controls and the phase search with one documented command, including an outcome with no capture.
 
 ### A numerical contract for the first run
 

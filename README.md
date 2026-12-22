@@ -2,7 +2,7 @@
 
 **How can a 50 Hz magnetic drive sustain a pendulum that takes about two seconds to swing back and forth?**
 
-[Explore the six angles](https://eurobotics-association.github.io/QME-Exploration/) · [Read the synthesis](research/SYNTHESIS.md) · [Find a paper](research/SOURCES.md) · [Review the simulator design](research/DESIGN.md)
+[**Run QME-Lab**](https://eurobotics-association.github.io/QME-Exploration/lab/) · [Explore the six angles](https://eurobotics-association.github.io/QME-Exploration/) · [Read the synthesis](research/SYNTHESIS.md) · [Find a paper](research/SOURCES.md) · [Review the simulator design](research/DESIGN.md)
 
 ![Six reported amplitudes in the 50 Hz example compared with ideal free-pendulum timing estimates. Numerical values and assumptions follow in the synthesis.](docs/angles.svg)
 
@@ -19,9 +19,11 @@ Eurobotics Association studies **Quantum Macroscopic Effects (QME)** through the
 | Is the large gain a conversion efficiency? | The [1979 paper](research/SOURCES.md#r07) compares mechanical responses. For a useful device we must measure electrical input, useful output and losses at matched duty. See the [energy balance](research/SYNTHESIS.md#energy-conversion-and-energy-management). |
 | Which ideas merit further tests? | [Regulated actuators, shared supplies, sensing and process engineering](research/SYNTHESIS.md#applications-and-social-value) have different success criteria. The [wave, orbital and action hypotheses](research/THEORY.md) have their own mathematical checks and unresolved problems. |
 
-## Next experiment · the argumental pendulum
+## QME-Lab v0.1.0 · the argumental pendulum
 
-This release contains research, calculations and a [simulator specification](research/DESIGN.md). The first implementation will test **one geometry, one drive and eight release phases** using a standard numerical integrator. Capture, decay and switching are all informative. Test convergence and energy balance before adding controls to an interface. Then compare a calibrated apparatus under load, followed by two receivers sharing a source.
+[Open the virtual laboratory](https://eurobotics-association.github.io/QME-Exploration/lab/) or [download the Python engine](https://eurobotics-association.github.io/QME-Exploration/lab/qme.py). The site starts with a saved eight-second trace. Press **Run simulation** for a fresh calculation using the same Python source. Change the drive phase, compare coupling models and export a complete configuration, event log, trajectory and summary.
+
+[Local commands and limitations](docs/lab/README.md) · [Physics and verification](research/DESIGN.md) · [Eight-phase study](analysis/phase_grid.py)
 
 ## Reproduce the calculations
 
@@ -34,7 +36,7 @@ python -m venv .venv
 .venv/bin/python analysis/review_14_15.py --output theory-local.json
 ~~~
 
-Compare the results with [checks.json](analysis/checks.json) and [review_14_15.json](analysis/review_14_15.json). Allow for platform rounding and software versions. These are mathematical checks. No forced trajectory solver or new laboratory measurements are included.
+Compare the results with [checks.json](analysis/checks.json) and [review_14_15.json](analysis/review_14_15.json). Allow for platform rounding and software versions. These are mathematical checks. The separate pendulum engine is in [docs/lab](docs/lab/README.md). No new laboratory measurements are included.
 
 ## Read, replicate or contribute
 
