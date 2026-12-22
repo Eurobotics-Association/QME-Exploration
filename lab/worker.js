@@ -7,7 +7,7 @@ async function prepare() {
   const py = await loadPyodide({indexURL:base});
   postMessage({status:'Loading NumPy and SciPy…'});
   await py.loadPackage(['numpy','scipy']);
-  const response = await fetch('qme.py');
+  const response = await fetch('qme.py?v=0.1.0');
   if (!response.ok) throw Error('Could not read the Python engine.');
   py.FS.writeFile('qme.py', await response.text());
   py.globals.set('report', percent => postMessage({status:'Computing · '+percent+'%'}));
